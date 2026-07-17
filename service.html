@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services — Meridian Logistics Ltd.</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Inter','sans-serif']}}}}</script>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        ::selection{background:#ffedd5;color:#7c2d12;}
+        ::-webkit-scrollbar{width:8px;}
+        ::-webkit-scrollbar-track{background:#fafaf9;}
+        ::-webkit-scrollbar-thumb{background:#d6d3d1;border-radius:4px;}
+        ::-webkit-scrollbar-thumb:hover{background:#a8a29e;}
+        .nav-link{position:relative;}
+        .nav-link::after{content:'';position:absolute;bottom:-2px;left:0;width:0;height:2px;background:#c2410c;transition:width 0.3s ease;}
+        .nav-link:hover::after,.nav-link.active::after{width:100%;}
+        .mobile-menu{max-height:0;overflow:hidden;transition:max-height 0.3s ease-out;}
+        .mobile-menu.open{max-height:500px;}
+        .service-nav-link{position:relative;}
+        .service-nav-link::after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:2px;background:#c2410c;transition:width 0.3s ease;}
+        .service-nav-link:hover::after,.service-nav-link.active::after{width:100%;}
+        .feature-card:hover{transform:translateY(-2px);box-shadow:0 20px 40px -12px rgb(0 0 0 / 0.08);}
+        .route-card:hover{border-color:#c2410c;}
+        .route-card:hover .route-icon{background:#c2410c;color:white;}
+        .process-step:hover .step-num{background:#c2410c;color:white;border-color:#c2410c;}
+    </style>
+</head>
+<body class="font-sans bg-stone-50 text-stone-800 antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 z-50 h-16 flex items-center transition-all duration-300" style="background:rgba(250,250,249,0.9);backdrop-filter:blur(12px);">
+        <div class="max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-9 h-9 bg-orange-700 rounded-lg flex items-center justify-center group-hover:bg-orange-600 transition-colors">
+                    <i data-lucide="anchor" class="w-5 h-5 text-white"></i>
+                </div>
+                <div>
+                    <span class="font-semibold text-stone-900 text-lg tracking-tight">Meridian</span>
+                    <span class="text-orange-700 font-semibold text-lg"> Logistics</span>
+                </div>
+            </a>
+            <div class="hidden lg:flex items-center gap-8">
+                <a href="index.html" class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Home</a>
+                <a href="about.html" class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">About Us</a>
+                <a href="services.html" class="nav-link text-sm font-medium text-stone-900 transition-colors active">Services</a>
+                <a href="fleet.html" class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Fleet</a>
+                <a href="track.html" class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Track Shipment</a>
+                <a href="contact.html" class="nav-link text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="quote.html" class="hidden md:inline-flex items-center gap-2 bg-stone-900 text-white text-sm font-medium px-5 py-2.5 rounded-full hover:bg-stone-800 transition-colors shadow-lg shadow-stone-900/10">
+                    Get a Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+                <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-full hover:bg-stone-100 transition-colors">
+                    <i data-lucide="menu" id="menu-icon" class="w-5 h-5 text-stone-700"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="mobile-menu absolute top-16 left-0 right-0 bg-white/95 backdrop-blur-md border-b border-stone-200/50 lg:hidden">
+            <div class="px-6 py-4 flex flex-col gap-1">
+                <a href="index.html" class="py-3 px-4 text-sm font-medium text-stone-700 hover:bg-stone-50 rounded-xl">Home</a>
+                <a href="about.html" class="py-3 px-4 text-sm font-medium text-stone-700 hover:bg-stone-50 rounded-xl">About Us</a>
+                <a href="services.html" class="py-3 px-4 text-sm font-medium text-stone-900 bg-stone-50 rounded-xl">Services</a>
+                <a href="fleet.html" class="py-3 px-4 text-sm font-medium text-stone-700 hover:bg-stone-50 rounded-xl">Fleet</a>
+                <a href="track.html" class="py-3 px-4 text-sm font-medium text-stone-700 hover:bg-stone-50 rounded-xl">Track Shipment</a>
+                <a href="contact.html" class="py-3 px-4 text-sm font-medium text-stone-700 hover:bg-stone-50 rounded-xl">Contact</a>
+                <a href="quote.html" class="mt-2 bg-stone-900 text-white text-sm font-medium px-5 py-3 rounded-full text-center">Get a Quote</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================ -->
+    <!-- HERO HEADER -->
+    <!-- ============================================ -->
+    <section class="relative pt-20 overflow-hidden">
+        <div class="relative h-[50vh] min-h-[400px]">
+            <img src="https://picsum.photos/seed/logistics-aerial-port/1920/800.jpg" alt="Services Hero" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-r from-stone-900/85 via-stone-900/60 to-stone-900/30"></div>
+            <div class="absolute inset-0 flex items-center">
+                <div class="max-w-7xl mx-auto w-full px-6">
+                    <div class="max-w-2xl">
+                        <div class="flex items-center gap-2 text-sm text-white/60 mb-4">
+                            <a href="index.html" class="hover:text-white transition-colors">Home</a>
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            <span class="text-white/90">Services</span>
+                        </div>
+                        <h1 class="text-4xl md:text-5xl lg:text-6xl font-semibold text-white leading-[1.1] tracking-tight mb-4">
+                            Complete Logistics<br><span class="text-orange-400">Solutions</span>
+                        </h1>
+                        <p class="text-lg text-white/70 leading-relaxed max-w-lg">From freight forwarding and customs clearance to warehousing and last-mile delivery — we cover every link in your supply chain.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SERVICE QUICK NAV -->
+    <!-- ============================================ -->
+    <section class="sticky top-16 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/50 shadow-sm">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex items-center gap-1 overflow-x-auto py-3 -mx-2 scrollbar-hide" style="-ms-overflow-style:none;scrollbar-width:none;">
+                <a href="#ocean" class="service-nav-link flex-shrink-0 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors rounded-lg hover:bg-stone-50 flex items-center gap-2">
+                    <i data-lucide="ship" class="w-4 h-4 text-orange-700"></i> Ocean Freight
+                </a>
+                <a href="#air" class="service-nav-link flex-shrink-0 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors rounded-lg hover:bg-stone-50 flex items-center gap-2">
+                    <i data-lucide="plane" class="w-4 h-4 text-blue-600"></i> Air Freight
+                </a>
+                <a href="#land" class="service-nav-link flex-shrink-0 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors rounded-lg hover:bg-stone-50 flex items-center gap-2">
+                    <i data-lucide="truck" class="w-4 h-4 text-emerald-600"></i> Land Transport
+                </a>
+                <a href="#warehouse" class="service-nav-link flex-shrink-0 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors rounded-lg hover:bg-stone-50 flex items-center gap-2">
+                    <i data-lucide="warehouse" class="w-4 h-4 text-amber-600"></i> Warehousing
+                </a>
+                <a href="#customs" class="service-nav-link flex-shrink-0 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors rounded-lg hover:bg-stone-50 flex items-center gap-2">
+                    <i data-lucide="file-check" class="w-4 h-4 text-purple-600"></i> Customs
+                </a>
+                <a href="#supply" class="service-nav-link flex-shrink-0 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors rounded-lg hover:bg-stone-50 flex items-center gap-2">
+                    <i data-lucide="package" class="w-4 h-4 text-orange-700"></i> Supply Chain
+                </a>
+                <a href="#cold" class="service-nav-link flex-shrink-0 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors rounded-lg hover:bg-stone-50 flex items-center gap-2">
+                    <i data-lucide="thermometer-snowflake" class="w-4 h-4 text-cyan-600"></i> Cold Chain
+                </a>
+                <a href="#project" class="service-nav-link flex-shrink-0 px-4 py-2 text-sm font-medium text-stone-600 hover:text-stone-900 transition-colors rounded-lg hover:bg-stone-50 flex items-center gap-2">
+                    <i data-lucide="hard-hat" class="w-4 h-4 text-red-600"></i> Project Cargo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- OVERVIEW STATS -->
+    <!-- ============================================ -->
+    <section class="py-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-8 border border-stone-200/50 text-center">
+                    <p class="text-3xl md:text-4xl font-semibold text-orange-700 mb-1">8</p>
+                    <p class="text-sm text-stone-500">Core Services</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-stone-200/50 text-center">
+                    <p class="text-3xl md:text-4xl font-semibold text-orange-700 mb-1">45+</p>
+                    <p class="text-sm text-stone-500">Countries Covered</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-stone-200/50 text-center">
+                    <p class="text-3xl md:text-4xl font-semibold text-orange-700 mb-1">200+</p>
+                    <p class="text-sm text-stone-500">Ports & Airports</p>
+                </div>
+                <div class="bg-white rounded-2xl p-8 border border-stone-200/50 text-center">
+                    <p class="text-3xl md:text-4xl font-semibold text-orange-700 mb-1">12K+</p>
+                    <p class="text-sm text-stone-500">Shipments / Year</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 1. OCEAN FREIGHT -->
+    <!-- ============================================ -->
+    <section id="ocean" class="py-24 bg-white scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 bg-orange-50 border border-orange-100 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="ship" class="w-7 h-7 text-orange-700"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-medium text-orange-700 bg-orange-50 px-3 py-1 rounded-full">CORE SERVICE</span>
+                        </div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-6">Ocean Freight</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">Our ocean freight services cover all major trade lanes with both FCL and LCL options. We partner with 15+ top-tier carriers to ensure competitive rates, reliable schedules, and flexible routing for every type of cargo.</p>
+                    <p class="text-stone-500 leading-relaxed mb-8">Whether you're shipping a single container or managing complex multi-port itineraries, our dedicated ocean freight team provides end-to-end coordination with real-time visibility at every milestone.</p>
+
+                    <!-- Feature List -->
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div>
+                            <div><p class="text-sm font-medium text-stone-900">Full Container Load (FCL)</p><p class="text-xs text-stone-500">Dedicated 20ft, 40ft, and 40HC containers for your exclusive use</p></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div>
+                            <div><p class="text-sm font-medium text-stone-900">Less-than-Container Load (LCL)</p><p class="text-xs text-stone-500">Cost-effective consolidation for smaller shipments with weekly sailings</p></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div>
+                            <div><p class="text-sm font-medium text-stone-900">Reefer Container Services</p><p class="text-xs text-stone-500">Temperature-controlled containers from -25°C to +25°C with real-time monitoring</p></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div>
+                            <div><p class="text-sm font-medium text-stone-900">Dangerous Goods (IMO Class)</p><p class="text-xs text-stone-500">Licensed handling of hazardous cargo with full DG documentation and compliance</p></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div>
+                            <div><p class="text-sm font-medium text-stone-900">Door-to-Port / Port-to-Door / Door-to-Door</p><p class="text-xs text-stone-500">Flexible delivery terms with inland transportation at origin and destination</p></div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div>
+                            <div><p class="text-sm font-medium text-stone-900">Consolidation & Deconsolidation</p><p class="text-xs text-stone-500">LCL consolidation at origin, deconsolidation and distribution at destination</p></div>
+                        </div>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50">
+                            <p class="text-2xl font-semibold text-orange-700">200+</p>
+                            <p class="text-xs text-stone-400 mt-1">Ports Served</p>
+                        </div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50">
+                            <p class="text-2xl font-semibold text-orange-700">15+</p>
+                            <p class="text-xs text-stone-400 mt-1">Carrier Partners</p>
+                        </div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50">
+                            <p class="text-2xl font-semibold text-orange-700">48hr</p>
+                            <p class="text-xs text-stone-400 mt-1">Quote Turnaround</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="rounded-3xl overflow-hidden"><img src="https://picsum.photos/seed/ocean-freight-container-ship/800/500.jpg" alt="Ocean Freight" class="w-full h-[350px] object-cover"></div>
+                    <!-- Trade Lanes -->
+                    <div class="bg-stone-50 rounded-2xl p-6 border border-stone-200/50">
+                        <h4 class="font-semibold text-stone-900 mb-4 flex items-center gap-2"><i data-lucide="route" class="w-5 h-5 text-orange-700"></i> Major Trade Lanes</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="route-card bg-white rounded-xl p-3 border border-stone-200/50 transition-all cursor-default">
+                                <div class="route-icon w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center mb-2 transition-all"><i data-lucide="arrow-right-left" class="w-4 h-4 text-orange-700"></i></div>
+                                <p class="text-xs font-medium text-stone-900">Asia → Middle East</p>
+                            </div>
+                            <div class="route-card bg-white rounded-xl p-3 border border-stone-200/50 transition-all cursor-default">
+                                <div class="route-icon w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center mb-2 transition-all"><i data-lucide="arrow-right-left" class="w-4 h-4 text-orange-700"></i></div>
+                                <p class="text-xs font-medium text-stone-900">Middle East → Europe</p>
+                            </div>
+                            <div class="route-card bg-white rounded-xl p-3 border border-stone-200/50 transition-all cursor-default">
+                                <div class="route-icon w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center mb-2 transition-all"><i data-lucide="arrow-right-left" class="w-4 h-4 text-orange-700"></i></div>
+                                <p class="text-xs font-medium text-stone-900">Asia → Europe</p>
+                            </div>
+                            <div class="route-card bg-white rounded-xl p-3 border border-stone-200/50 transition-all cursor-default">
+                                <div class="route-icon w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center mb-2 transition-all"><i data-lucide="arrow-right-left" class="w-4 h-4 text-orange-700"></i></div>
+                                <p class="text-xs font-medium text-stone-900">Middle East → Africa</p>
+                            </div>
+                            <div class="route-card bg-white rounded-xl p-3 border border-stone-200/50 transition-all cursor-default">
+                                <div class="route-icon w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center mb-2 transition-all"><i data-lucide="arrow-right-left" class="w-4 h-4 text-orange-700"></i></div>
+                                <p class="text-xs font-medium text-stone-900">Europe → Americas</p>
+                            </div>
+                            <div class="route-card bg-white rounded-xl p-3 border border-stone-200/50 transition-all cursor-default">
+                                <div class="route-icon w-8 h-8 bg-orange-50 rounded-lg flex items-center justify-center mb-2 transition-all"><i data-lucide="arrow-right-left" class="w-4 h-4 text-orange-700"></i></div>
+                                <p class="text-xs font-medium text-stone-900">Intra-GCC</p>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="quote.html" class="inline-flex items-center gap-2 bg-orange-700 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-orange-600 transition-colors shadow-lg shadow-orange-700/20">
+                        Get Ocean Freight Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 2. AIR FREIGHT -->
+    <!-- ============================================ -->
+    <section id="air" class="py-24 scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="order-2 lg:order-1 space-y-6">
+                    <div class="rounded-3xl overflow-hidden"><img src="https://picsum.photos/seed/air-cargo-plane-freight/800/500.jpg" alt="Air Freight" class="w-full h-[350px] object-cover"></div>
+                    <!-- Service Levels -->
+                    <div class="bg-stone-50 rounded-2xl p-6 border border-stone-200/50">
+                        <h4 class="font-semibold text-stone-900 mb-4 flex items-center gap-2"><i data-lucide="zap" class="w-5 h-5 text-blue-600"></i> Service Levels</h4>
+                        <div class="space-y-3">
+                            <div class="bg-white rounded-xl p-4 border border-stone-200/50 flex items-center justify-between">
+                                <div class="flex items-center gap-3"><span class="w-2 h-2 bg-red-500 rounded-full"></span><div><p class="text-sm font-medium text-stone-900">Express</p><p class="text-xs text-stone-400">1-3 days door-to-door</p></div></div>
+                                <span class="text-xs font-medium text-red-600 bg-red-50 px-3 py-1 rounded-full">Fastest</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border border-stone-200/50 flex items-center justify-between">
+                                <div class="flex items-center gap-3"><span class="w-2 h-2 bg-amber-500 rounded-full"></span><div><p class="text-sm font-medium text-stone-900">Standard</p><p class="text-xs text-stone-400">5-7 days door-to-door</p></div></div>
+                                <span class="text-xs font-medium text-amber-600 bg-amber-50 px-3 py-1 rounded-full">Popular</span>
+                            </div>
+                            <div class="bg-white rounded-xl p-4 border border-stone-200/50 flex items-center justify-between">
+                                <div class="flex items-center gap-3"><span class="w-2 h-2 bg-emerald-500 rounded-full"></span><div><p class="text-sm font-medium text-stone-900">Deferred / Economy</p><p class="text-xs text-stone-400">8-12 days, cost-optimized</p></div></div>
+                                <span class="text-xs font-medium text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full">Value</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="quote.html" class="inline-flex items-center gap-2 bg-blue-600 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-blue-500 transition-colors shadow-lg shadow-blue-600/20">
+                        Get Air Freight Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 bg-blue-50 border border-blue-100 rounded-2xl flex items-center justify-center">
+                            <i data-lucide="plane" class="w-7 h-7 text-blue-600"></i>
+                        </div>
+                        <div><span class="text-xs font-medium text-blue-700 bg-blue-50 px-3 py-1 rounded-full">CORE SERVICE</span></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-6">Air Freight</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">When time is of the essence, our air freight services deliver. With IATA accreditation and access to 120+ airports worldwide, we provide flexible options for every urgency level and cargo type.</p>
+                    <p class="text-stone-500 leading-relaxed mb-8">Our air freight team works around the clock to secure capacity, arrange charters, and manage time-critical shipments — from emergency spare parts to seasonal fashion collections.</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Express, Standard & Deferred Services</p><p class="text-xs text-stone-500">Three service tiers to match your urgency and budget</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Charter Flights</p><p class="text-xs text-stone-500">Dedicated aircraft for oversized, urgent, or high-security cargo</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Temperature-Controlled & Pharma</p><p class="text-xs text-stone-500">GDP-compliant cold chain air transport with active cooling units</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Dangerous Goods Handling</p><p class="text-xs text-stone-500">IATA DGR-certified staff for Class 1-9 dangerous goods</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Door-to-Door & Airport-to-Airport</p><p class="text-xs text-stone-500">Flexible delivery terms including pickup and last-mile</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">E-AWB Paperless Processing</p><p class="text-xs text-stone-500">Electronic air waybill for faster processing and reduced errors</p></div></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-blue-600">120+</p><p class="text-xs text-stone-400 mt-1">Airports</p></div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-blue-600">24hr</p><p class="text-xs text-stone-400 mt-1">Express</p></div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-blue-600">IATA</p><p class="text-xs text-stone-400 mt-1">Accredited</p></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 3. LAND TRANSPORT -->
+    <!-- ============================================ -->
+    <section id="land" class="py-24 bg-white scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-center"><i data-lucide="truck" class="w-7 h-7 text-emerald-600"></i></div>
+                        <div><span class="text-xs font-medium text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">CORE SERVICE</span></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-6">Land Transport</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">Our road freight network spans the GCC, wider Middle East, and connects to Europe and Asia with reliable overland transportation for all cargo types — from general goods to oversized equipment.</p>
+                    <p class="text-stone-500 leading-relaxed mb-8">With 120+ GPS-enabled vehicles and partnerships with trusted sub-contractors, we provide flexible road freight solutions with full visibility and documented proof of delivery.</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">FTL (Full Truckload)</p><p class="text-xs text-stone-500">Dedicated trucks for large shipments with direct routing</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">LTL (Partial Truckload / Groupage)</p><p class="text-xs text-stone-500">Shared capacity for cost-efficient smaller shipments</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Cross-Border Operations</p><p class="text-xs text-stone-500">Seamless border crossings with customs pre-clearance across GCC and beyond</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">GPS Real-Time Tracking</p><p class="text-xs text-stone-500">Live vehicle location, ETA updates, and geofence alerts</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Specialized Fleet</p><p class="text-xs text-stone-500">Flatbed, lowbed, refrigerated, tanker, and side-loader trucks</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Express Parcel & Last-Mile</p><p class="text-xs text-stone-500">Time-definite delivery for e-commerce and urgent documents</p></div></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-emerald-600">120+</p><p class="text-xs text-stone-400 mt-1">Vehicles</p></div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-emerald-600">15</p><p class="text-xs text-stone-400 mt-1">Countries</p></div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-emerald-600">24/7</p><p class="text-xs text-stone-400 mt-1">Operations</p></div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="rounded-3xl overflow-hidden"><img src="https://picsum.photos/seed/truck-highway-desert-road/800/500.jpg" alt="Land Transport" class="w-full h-[350px] object-cover"></div>
+                    <!-- Coverage Map -->
+                    <div class="bg-stone-50 rounded-2xl p-6 border border-stone-200/50">
+                        <h4 class="font-semibold text-stone-900 mb-4 flex items-center gap-2"><i data-lucide="map" class="w-5 h-5 text-emerald-600"></i> Road Freight Coverage</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center gap-3 bg-white rounded-lg p-3 border border-stone-200/50"><span class="w-2 h-2 bg-emerald-500 rounded-full"></span><p class="text-sm text-stone-700"><span class="font-medium text-stone-900">GCC:</span> UAE, Saudi Arabia, Oman, Bahrain, Qatar, Kuwait</p></div>
+                            <div class="flex items-center gap-3 bg-white rounded-lg p-3 border border-stone-200/50"><span class="w-2 h-2 bg-blue-500 rounded-full"></span><p class="text-sm text-stone-700"><span class="font-medium text-stone-900">Middle East:</span> Jordan, Iraq, Lebanon, Turkey</p></div>
+                            <div class="flex items-center gap-3 bg-white rounded-lg p-3 border border-stone-200/50"><span class="w-2 h-2 bg-purple-500 rounded-full"></span><p class="text-sm text-stone-700"><span class="font-medium text-stone-900">South Asia:</span> India, Pakistan (via transshipment)</p></div>
+                            <div class="flex items-center gap-3 bg-white rounded-lg p-3 border border-stone-200/50"><span class="w-2 h-2 bg-amber-500 rounded-full"></span><p class="text-sm text-stone-700"><span class="font-medium text-stone-900">Europe:</span> Via Turkey–Bulgaria land bridge</p></div>
+                        </div>
+                    </div>
+                    <a href="quote.html" class="inline-flex items-center gap-2 bg-emerald-600 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-600/20">
+                        Get Land Transport Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 4. WAREHOUSING -->
+    <!-- ============================================ -->
+    <section id="warehouse" class="py-24 scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="order-2 lg:order-1 space-y-6">
+                    <div class="rounded-3xl overflow-hidden"><img src="https://picsum.photos/seed/modern-warehouse-racks/800/500.jpg" alt="Warehousing" class="w-full h-[350px] object-cover"></div>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-stone-50 rounded-2xl p-5 border border-stone-200/50 text-center"><p class="text-2xl font-semibold text-amber-600">500K</p><p class="text-xs text-stone-400 mt-1">Sq. Ft. Storage</p></div>
+                        <div class="bg-stone-50 rounded-2xl p-5 border border-stone-200/50 text-center"><p class="text-2xl font-semibold text-amber-600">3</p><p class="text-xs text-stone-400 mt-1">Temp Zones</p></div>
+                    </div>
+                    <a href="quote.html" class="inline-flex items-center gap-2 bg-amber-600 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-amber-500 transition-colors shadow-lg shadow-amber-600/20">
+                        Get Warehousing Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 bg-amber-50 border border-amber-100 rounded-2xl flex items-center justify-center"><i data-lucide="warehouse" class="w-7 h-7 text-amber-600"></i></div>
+                        <div><span class="text-xs font-medium text-amber-700 bg-amber-50 px-3 py-1 rounded-full">CORE SERVICE</span></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-6">Warehousing & Distribution</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">Over 500,000 sq. ft. of warehouse space across the UAE, Saudi Arabia, and India — equipped with modern inventory management systems, cross-docking capabilities, and value-added services.</p>
+                    <p class="text-stone-500 leading-relaxed mb-8">Whether you need short-term overflow storage or long-term contract logistics, our warehousing solutions scale with your business.</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Ambient, Chilled & Frozen Storage</p><p class="text-xs text-stone-500">Three temperature zones: ambient, +2°C to +8°C, and -25°C</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">WMS-Powered Inventory Management</p><p class="text-xs text-stone-500">Real-time stock visibility with SAP-integrated warehouse management</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Pick & Pack, Labeling, Kitting</p><p class="text-xs text-stone-500">Value-added services tailored to your retail and e-commerce needs</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Cross-Docking & Transshipment</p><p class="text-xs text-stone-500">Rapid transfer from inbound to outbound with minimal handling</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">E-Commerce Fulfillment</p><p class="text-xs text-stone-500">Order processing, packaging, and last-mile dispatch for online retail</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Returns Management</p><p class="text-xs text-stone-500">Reverse logistics with inspection, repackaging, and restocking</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 5. CUSTOMS CLEARANCE -->
+    <!-- ============================================ -->
+    <section id="customs" class="py-24 bg-white scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 bg-purple-50 border border-purple-100 rounded-2xl flex items-center justify-center"><i data-lucide="file-check" class="w-7 h-7 text-purple-600"></i></div>
+                        <div><span class="text-xs font-medium text-purple-700 bg-purple-50 px-3 py-1 rounded-full">CORE SERVICE</span></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-6">Customs Brokerage</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">Licensed customs agents in the UAE, Saudi Arabia, India, and the Netherlands — handling documentation, duty optimization, compliance checks, and smooth clearance in any port worldwide.</p>
+                    <p class="text-stone-500 leading-relaxed mb-8">Our AEO-certified status gives you access to fast-track clearance lanes, reducing dwell time and demurrage costs at major ports and airports.</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Import & Export Declarations</p><p class="text-xs text-stone-500">Accurate HS classification and timely filing in all jurisdictions</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Tariff Classification & Duty Optimization</p><p class="text-xs text-stone-500">Expert analysis to minimize duty spend within legal frameworks</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Free Trade Agreement Utilization</p><p class="text-xs text-stone-500">Maximizing preferential duty rates under GAFTA, SAFTA, and other FTAs</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Regulatory Compliance & Licensing</p><p class="text-xs text-stone-500">Permits for restricted goods, health certificates, and phytosanitary docs</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">AEO Fast-Track Clearance</p><p class="text-xs text-stone-500">Priority processing as an Authorized Economic Operator certified broker</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Digital Customs Filing</p><p class="text-xs text-stone-500">Electronic submission and tracking through Dubai Trade, Fasah, and EU systems</p></div></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-purple-600">4</p><p class="text-xs text-stone-400 mt-1">Licensed Countries</p></div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-purple-600">AEO</p><p class="text-xs text-stone-400 mt-1">Certified</p></div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-purple-600">98%</p><p class="text-xs text-stone-400 mt-1">First-Pass Rate</p></div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="rounded-3xl overflow-hidden"><img src="https://picsum.photos/seed/customs-port-inspection/800/500.jpg" alt="Customs" class="w-full h-[350px] object-cover"></div>
+                    <!-- Process Steps -->
+                    <div class="bg-stone-50 rounded-2xl p-6 border border-stone-200/50">
+                        <h4 class="font-semibold text-stone-900 mb-4 flex items-center gap-2"><i data-lucide="list-ordered" class="w-5 h-5 text-purple-600"></i> Our Clearance Process</h4>
+                        <div class="space-y-3">
+                            <div class="flex gap-3 items-start"><span class="w-7 h-7 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0">1</span><div><p class="text-sm font-medium text-stone-900">Document Review & Verification</p><p class="text-xs text-stone-400">We check all shipping docs for accuracy before submission</p></div></div>
+                            <div class="flex gap-3 items-start"><span class="w-7 h-7 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0">2</span><div><p class="text-sm font-medium text-stone-900">HS Classification & Duty Calculation</p><p class="text-xs text-stone-400">Correct tariff codes assigned and duties pre-calculated</p></div></div>
+                            <div class="flex gap-3 items-start"><span class="w-7 h-7 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0">3</span><div><p class="text-sm font-medium text-stone-900">Electronic Filing & Payment</p><p class="text-xs text-stone-400">Declaration submitted via customs portal with duty payment</p></div></div>
+                            <div class="flex gap-3 items-start"><span class="w-7 h-7 bg-purple-100 text-purple-700 rounded-full flex items-center justify-center text-xs font-semibold flex-shrink-0">4</span><div><p class="text-sm font-medium text-stone-900">Clearance & Release</p><p class="text-xs text-stone-400">Cargo released and handed over for onward delivery</p></div></div>
+                        </div>
+                    </div>
+                    <a href="quote.html" class="inline-flex items-center gap-2 bg-purple-600 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-purple-500 transition-colors shadow-lg shadow-purple-600/20">
+                        Get Customs Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 6. SUPPLY CHAIN MANAGEMENT -->
+    <!-- ============================================ -->
+    <section id="supply" class="py-24 scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="order-2 lg:order-1 space-y-6">
+                    <div class="rounded-3xl overflow-hidden"><img src="https://picsum.photos/seed/digital-supply-chain-control/800/500.jpg" alt="Supply Chain" class="w-full h-[350px] object-cover"></div>
+                    <a href="quote.html" class="inline-flex items-center gap-2 bg-orange-700 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-orange-600 transition-colors shadow-lg shadow-orange-700/20">
+                        Get Supply Chain Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 bg-orange-50 border border-orange-100 rounded-2xl flex items-center justify-center"><i data-lucide="package" class="w-7 h-7 text-orange-700"></i></div>
+                        <div><span class="text-xs font-medium text-orange-700 bg-orange-50 px-3 py-1 rounded-full">CORE SERVICE</span></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-6">Supply Chain Management</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">End-to-end supply chain design, optimization, and management tailored to your business requirements. We become an extension of your logistics team — managing vendors, inventory, and distribution so you can focus on growth.</p>
+                    <p class="text-stone-500 leading-relaxed mb-8">Our consultative approach starts with understanding your business, mapping your current supply chain, identifying inefficiencies, and implementing solutions that deliver measurable ROI.</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Network Design & Optimization</p><p class="text-xs text-stone-500">Strategic modeling of warehouse locations, transport routes, and service levels</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Vendor Managed Inventory (VMI)</p><p class="text-xs text-stone-500">We manage your stock levels, reorder points, and supplier coordination</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Demand Forecasting & Planning</p><p class="text-xs text-stone-500">Data-driven forecasting to reduce stockouts and overstock situations</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Control Tower Visibility</p><p class="text-xs text-stone-500">Single-dashboard view of all shipments, inventory, and performance KPIs</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Continuous Improvement Programs</p><p class="text-xs text-stone-500">Quarterly business reviews with cost savings identification and SLA tracking</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 7. COLD CHAIN LOGISTICS -->
+    <!-- ============================================ -->
+    <section id="cold" class="py-24 bg-white scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div>
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 bg-cyan-50 border border-cyan-100 rounded-2xl flex items-center justify-center"><i data-lucide="thermometer-snowflake" class="w-7 h-7 text-cyan-600"></i></div>
+                        <div><span class="text-xs font-medium text-cyan-700 bg-cyan-50 px-3 py-1 rounded-full">SPECIALIZED</span></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-6">Cold Chain Logistics</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">End-to-end temperature-controlled transport and storage for perishables, pharmaceuticals, food & beverage, and life sciences. Every step of the chain is monitored and documented to ensure product integrity.</p>
+                    <p class="text-stone-500 leading-relaxed mb-8">From reefer containers and refrigerated trucks to cold rooms and active cooling air freight units — we maintain the cold chain from origin to destination with zero compromise.</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Reefer Containers (Ocean)</p><p class="text-xs text-stone-500">-25°C to +25°C with real-time temperature and humidity monitoring</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Active Cooling Air Freight</p><p class="text-xs text-stone-500">GDP-compliant active cooling containers for pharma and biologics</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Refrigerated Trucks (Land)</p><p class="text-xs text-stone-500">GPS + temp-monitored trucks for last-mile cold chain delivery</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Cold Storage Warehousing</p><p class="text-xs text-stone-500">Chilled (+2°C to +8°C) and frozen (-25°C) chambers with backup power</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Temperature Deviation Alerts</p><p class="text-xs text-stone-500">Instant SMS/email alerts if temperature exceeds defined thresholds</p></div></div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-cyan-600">-25°C</p><p class="text-xs text-stone-400 mt-1">Min Temp</p></div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-cyan-600">GDP</p><p class="text-xs text-stone-400 mt-1">Compliant</p></div>
+                        <div class="bg-stone-50 rounded-xl p-5 text-center border border-stone-200/50"><p class="text-2xl font-semibold text-cyan-600">24/7</p><p class="text-xs text-stone-400 mt-1">Monitoring</p></div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="rounded-3xl overflow-hidden"><img src="https://picsum.photos/seed/cold-storage-pharma/800/500.jpg" alt="Cold Chain" class="w-full h-[350px] object-cover"></div>
+                    <!-- Cold Chain Sectors -->
+                    <div class="bg-stone-50 rounded-2xl p-6 border border-stone-200/50">
+                        <h4 class="font-semibold text-stone-900 mb-4 flex items-center gap-2"><i data-lucide="layers" class="w-5 h-5 text-cyan-600"></i> Industries We Serve</h4>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div class="bg-white rounded-xl p-3 border border-stone-200/50 flex items-center gap-2"><i data-lucide="pill" class="w-4 h-4 text-cyan-600"></i><span class="text-xs font-medium text-stone-900">Pharmaceuticals</span></div>
+                            <div class="bg-white rounded-xl p-3 border border-stone-200/50 flex items-center gap-2"><i data-lucide="apple" class="w-4 h-4 text-cyan-600"></i><span class="text-xs font-medium text-stone-900">Fresh Produce</span></div>
+                            <div class="bg-white rounded-xl p-3 border border-stone-200/50 flex items-center gap-2"><i data-lucide="beef" class="w-4 h-4 text-cyan-600"></i><span class="text-xs font-medium text-stone-900">Meat & Seafood</span></div>
+                            <div class="bg-white rounded-xl p-3 border border-stone-200/50 flex items-center gap-2"><i data-lucide="milk" class="w-4 h-4 text-cyan-600"></i><span class="text-xs font-medium text-stone-900">Dairy Products</span></div>
+                            <div class="bg-white rounded-xl p-3 border border-stone-200/50 flex items-center gap-2"><i data-lucide="flower-2" class="w-4 h-4 text-cyan-600"></i><span class="text-xs font-medium text-stone-900">Flowers & Plants</span></div>
+                            <div class="bg-white rounded-xl p-3 border border-stone-200/50 flex items-center gap-2"><i data-lucide="syringe" class="w-4 h-4 text-cyan-600"></i><span class="text-xs font-medium text-stone-900">Vaccines & Biologics</span></div>
+                        </div>
+                    </div>
+                    <a href="quote.html" class="inline-flex items-center gap-2 bg-cyan-600 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-cyan-500 transition-colors shadow-lg shadow-cyan-600/20">
+                        Get Cold Chain Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- 8. PROJECT CARGO -->
+    <!-- ============================================ -->
+    <section id="project" class="py-24 scroll-mt-28">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-start">
+                <div class="order-2 lg:order-1 space-y-6">
+                    <div class="rounded-3xl overflow-hidden"><img src="https://picsum.photos/seed/heavy-lift-crane-cargo/800/500.jpg" alt="Project Cargo" class="w-full h-[350px] object-cover"></div>
+                    <a href="quote.html" class="inline-flex items-center gap-2 bg-red-600 text-white text-sm font-medium px-6 py-3 rounded-full hover:bg-red-500 transition-colors shadow-lg shadow-red-600/20">
+                        Get Project Cargo Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-14 h-14 bg-red-50 border border-red-100 rounded-2xl flex items-center justify-center"><i data-lucide="hard-hat" class="w-7 h-7 text-red-600"></i></div>
+                        <div><span class="text-xs font-medium text-red-700 bg-red-50 px-3 py-1 rounded-full">SPECIALIZED</span></div>
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-6">Project Cargo & Heavy Lift</h2>
+                    <p class="text-stone-500 leading-relaxed mb-6">Specialized handling of oversized, heavy-lift, and complex project shipments that don't fit standard containers or routes. We plan every detail — from route surveys and permits to on-site supervision and installation support.</p>
+                    <p class="text-stone-500 leading-relaxed mb-8">Our project cargo team has successfully delivered power plant equipment, oil rig components, wind turbine blades, and industrial presses to some of the most challenging locations on earth.</p>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Route Surveys & Feasibility Studies</p><p class="text-xs text-stone-500">Detailed analysis of transport routes, bridge weights, and turning radii</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Permits & Regulatory Approvals</p><p class="text-xs text-stone-500">Escorting, road permits, port clearances, and police escorts</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Multi-Modal Transport Planning</p><p class="text-xs text-stone-500">Seamless ocean + land + river combinations for remote destinations</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">On-Site Supervision & Rigging</p><p class="text-xs text-stone-500">Qualified riggers and engineers at loading and unloading points</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">Custom Cradle & Packing Design</p><p class="text-xs text-stone-500">Purpose-built cradles, frames, and protective packaging for unique cargo</p></div></div>
+                        <div class="flex items-start gap-3"><div class="w-6 h-6 bg-emerald-50 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i></div><div><p class="text-sm font-medium text-stone-900">All-Risk Cargo Insurance</p><p class="text-xs text-stone-500">Tailored project cargo insurance with surveyor approval at each stage</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- ADDITIONAL SPECIALIZED SERVICES -->
+    <!-- ============================================ -->
+    <section class="py-24 bg-stone-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-flex items-center gap-2 bg-white/10 border border-white/10 rounded-full px-4 py-1.5 text-xs font-medium text-white/80 mb-4"><i data-lucide="plus-circle" class="w-3.5 h-3.5"></i> MORE SERVICES</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">Additional Specialized Services</h2>
+                <p class="text-lg text-stone-400 max-w-2xl mx-auto">Beyond our core offerings, we provide a range of value-added and niche logistics services.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <i data-lucide="shield-check" class="w-8 h-8 text-orange-400 mb-4"></i>
+                    <h3 class="font-semibold text-white mb-2">Cargo Insurance</h3>
+                    <p class="text-sm text-stone-400">Comprehensive marine, air, and land cargo insurance. All-risk, warehouse-to-warehouse coverage with leading underwriters.</p>
+                </div>
+                <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <i data-lucide="truck" class="w-8 h-8 text-orange-400 mb-4"></i>
+                    <h3 class="font-semibold text-white mb-2">Last-Mile Delivery</h3>
+                    <p class="text-sm text-stone-400">Final-mile solutions for e-commerce, retail, and B2B. Same-day and next-day options across the GCC.</p>
+                </div>
+                <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <i data-lucide="scan-line" class="w-8 h-8 text-orange-400 mb-4"></i>
+                    <h3 class="font-semibold text-white mb-2">Quality Inspection</h3>
+                    <p class="text-sm text-stone-400">Pre-shipment inspection, quality checks, and third-party certification at origin to protect your investment.</p>
+                </div>
+                <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <i data-lucide="recycle" class="w-8 h-8 text-orange-400 mb-4"></i>
+                    <h3 class="font-semibold text-white mb-2">Reverse Logistics</h3>
+                    <p class="text-sm text-stone-400">Product returns, refurbishment, recycling, and disposal management for a circular supply chain.</p>
+                </div>
+                <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <i data-lucide="car" class="w-8 h-8 text-orange-400 mb-4"></i>
+                    <h3 class="font-semibold text-white mb-2">Vehicle / RoRo Shipping</h3>
+                    <p class="text-sm text-stone-400">Roll-on/roll-off and containerized vehicle shipping for individuals and automotive dealers.</p>
+                </div>
+                <div class="feature-card bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-all duration-300">
+                    <i data-lucide="home" class="w-8 h-8 text-orange-400 mb-4"></i>
+                    <h3 class="font-semibold text-white mb-2">Relocation Services</h3>
+                    <p class="text-sm text-stone-400">International household goods packing, shipping, and door-to-door relocation for expats and families.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- SERVICE COMPARISON TABLE -->
+    <!-- ============================================ -->
+    <section class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-4">Service Comparison</h2>
+                <p class="text-lg text-stone-500">Find the right service for your shipment needs.</p>
+            </div>
+            <div class="overflow-x-auto rounded-2xl border border-stone-200/50 shadow-sm">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="bg-stone-900 text-white">
+                            <th class="text-left px-6 py-4 font-medium">Feature</th>
+                            <th class="text-center px-4 py-4 font-medium">Ocean</th>
+                            <th class="text-center px-4 py-4 font-medium">Air</th>
+                            <th class="text-center px-4 py-4 font-medium">Land</th>
+                            <th class="text-center px-4 py-4 font-medium">Warehouse</th>
+                            <th class="text-center px-4 py-4 font-medium">Customs</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b border-stone-100"><td class="px-6 py-4 font-medium text-stone-900">Transit Time</td><td class="px-4 py-4 text-center text-stone-600">15-45 days</td><td class="px-4 py-4 text-center text-stone-600">1-7 days</td><td class="px-4 py-4 text-center text-stone-600">1-10 days</td><td class="px-4 py-4 text-center text-stone-600">N/A</td><td class="px-4 py-4 text-center text-stone-600">1-3 days</td></tr>
+                        <tr class="border-b border-stone-100 bg-stone-50/50"><td class="px-6 py-4 font-medium text-stone-900">Best For</td><td class="px-4 py-4 text-center text-stone-600">Bulk / Heavy</td><td class="px-4 py-4 text-center text-stone-600">Urgent / Valuable</td><td class="px-4 py-4 text-center text-stone-600">Regional</td><td class="px-4 py-4 text-center text-stone-600">Storage / Fulfillment</td><td class="px-4 py-4 text-center text-stone-600">Compliance</td></tr>
+                        <tr class="border-b border-stone-100"><td class="px-6 py-4 font-medium text-stone-900">Cost Level</td><td class="px-4 py-4 text-center"><span class="bg-emerald-50 text-emerald-700 text-xs font-medium px-2 py-1 rounded">Low</span></td><td class="px-4 py-4 text-center"><span class="bg-red-50 text-red-700 text-xs font-medium px-2 py-1 rounded">High</span></td><td class="px-4 py-4 text-center"><span class="bg-amber-50 text-amber-700 text-xs font-medium px-2 py-1 rounded">Medium</span></td><td class="px-4 py-4 text-center"><span class="bg-amber-50 text-amber-700 text-xs font-medium px-2 py-1 rounded">Medium</span></td><td class="px-4 py-4 text-center"><span class="bg-emerald-50 text-emerald-700 text-xs font-medium px-2 py-1 rounded">Low</span></td></tr>
+                        <tr class="border-b border-stone-100 bg-stone-50/50"><td class="px-6 py-4 font-medium text-stone-900">Tracking</td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td></tr>
+                        <tr class="border-b border-stone-100"><td class="px-6 py-4 font-medium text-stone-900">Insurance Available</td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center text-stone-300">—</td></tr>
+                        <tr><td class="px-6 py-4 font-medium text-stone-900">DG Cargo</td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td><td class="px-4 py-4 text-center text-stone-300">—</td><td class="px-4 py-4 text-center"><i data-lucide="check" class="w-4 h-4 text-emerald-500 mx-auto"></i></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- HOW WE WORK - PROCESS -->
+    <!-- ============================================ -->
+    <section class="py-24">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="inline-flex items-center gap-2 bg-orange-50 border border-orange-100 rounded-full px-4 py-1.5 text-xs font-medium text-orange-800 mb-4"><i data-lucide="route" class="w-3.5 h-3.5"></i> OUR PROCESS</span>
+                <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-4">How We Work</h2>
+                <p class="text-lg text-stone-500 max-w-2xl mx-auto">Our consultative approach ensures tailored solutions for every client, from first contact to ongoing optimization.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="process-step text-center group">
+                    <div class="step-num w-16 h-16 bg-white border-2 border-stone-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-all duration-300"><span class="text-2xl font-semibold text-stone-400 group-hover:text-white transition-colors">1</span></div>
+                    <h3 class="font-semibold text-stone-900 mb-2">Consultation</h3>
+                    <p class="text-sm text-stone-500">We analyze your logistics needs, cargo profiles, trade lanes, and pain points to design the optimal solution.</p>
+                </div>
+                <div class="process-step text-center group">
+                    <div class="step-num w-16 h-16 bg-white border-2 border-stone-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-all duration-300"><span class="text-2xl font-semibold text-stone-400 group-hover:text-white transition-colors">2</span></div>
+                    <h3 class="font-semibold text-stone-900 mb-2">Solution Design</h3>
+                    <p class="text-sm text-stone-500">Our experts craft a tailored logistics plan with competitive pricing, transit times, and clear SLAs.</p>
+                </div>
+                <div class="process-step text-center group">
+                    <div class="step-num w-16 h-16 bg-white border-2 border-stone-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-all duration-300"><span class="text-2xl font-semibold text-stone-400 group-hover:text-white transition-colors">3</span></div>
+                    <h3 class="font-semibold text-stone-900 mb-2">Implementation</h3>
+                    <p class="text-sm text-stone-500">Seamless onboarding with dedicated account management, system integration, and team training.</p>
+                </div>
+                <div class="process-step text-center group">
+                    <div class="step-num w-16 h-16 bg-white border-2 border-stone-200 rounded-2xl flex items-center justify-center mx-auto mb-4 transition-all duration-300"><span class="text-2xl font-semibold text-stone-400 group-hover:text-white transition-colors">4</span></div>
+                    <h3 class="font-semibold text-stone-900 mb-2">Optimization</h3>
+                    <p class="text-sm text-stone-500">Continuous monitoring, quarterly reviews, and data-driven improvements to drive long-term cost savings.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- CTA SECTION -->
+    <!-- ============================================ -->
+    <section class="py-24 bg-white">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="relative bg-gradient-to-br from-orange-700 to-orange-900 rounded-3xl p-12 md:p-16 overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-orange-600/30 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-orange-800/40 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
+                <div class="relative z-10 text-center">
+                    <h2 class="text-3xl md:text-4xl font-semibold tracking-tight text-white mb-4">Not Sure Which Service You Need?</h2>
+                    <p class="text-lg text-orange-100/80 max-w-xl mx-auto mb-8">Our logistics consultants will analyze your requirements and recommend the most efficient, cost-effective solution. No obligation, no pressure.</p>
+                    <div class="flex flex-wrap gap-4 justify-center">
+                        <a href="quote.html" class="inline-flex items-center gap-2 bg-white text-orange-800 text-sm font-medium px-8 py-3.5 rounded-full hover:bg-orange-50 transition-colors">
+                            Request a Free Quote <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="contact.html" class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm font-medium px-8 py-3.5 rounded-full hover:bg-white/20 transition-colors">
+                            <i data-lucide="phone" class="w-4 h-4"></i> Talk to an Expert
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================ -->
+    <!-- FOOTER -->
+    <!-- ============================================ -->
+    <footer class="bg-stone-900 text-stone-400">
+        <div class="max-w-7xl mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <div class="flex items-center gap-2 mb-6">
+                        <div class="w-9 h-9 bg-orange-700 rounded-lg flex items-center justify-center"><i data-lucide="anchor" class="w-5 h-5 text-white"></i></div>
+                        <div><span class="font-semibold text-white text-lg">Meridian</span><span class="text-orange-400 font-semibold text-lg"> Logistics</span></div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-6">Global freight and supply chain solutions. Your cargo, our commitment — delivering excellence across continents since 1996.</p>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-orange-700 hover:border-orange-700 transition-colors"><i data-lucide="linkedin" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-orange-700 hover:border-orange-700 transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-orange-700 hover:border-orange-700 transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+                        <a href="#" class="w-10 h-10 bg-white/5 border border-white/10 rounded-full flex items-center justify-center hover:bg-orange-700 hover:border-orange-700 transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-6">Quick Links</h4>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="text-sm hover:text-orange-400 transition-colors">Home</a></li>
+                        <li><a href="about.html" class="text-sm hover:text-orange-400 transition-colors">About Us</a></li>
+                        <li><a href="services.html" class="text-sm hover:text-orange-400 transition-colors">Services</a></li>
+                        <li><a href="fleet.html" class="text-sm hover:text-orange-400 transition-colors">Fleet</a></li>
+                        <li><a href="track.html" class="text-sm hover:text-orange-400 transition-colors">Track Shipment</a></li>
+                        <li><a href="contact.html" class="text-sm hover:text-orange-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-6">Services</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#ocean" class="text-sm hover:text-orange-400 transition-colors">Ocean Freight</a></li>
+                        <li><a href="#air" class="text-sm hover:text-orange-400 transition-colors">Air Freight</a></li>
+                        <li><a href="#land" class="text-sm hover:text-orange-400 transition-colors">Land Transport</a></li>
+                        <li><a href="#warehouse" class="text-sm hover:text-orange-400 transition-colors">Warehousing</a></li>
+                        <li><a href="#customs" class="text-sm hover:text-orange-400 transition-colors">Customs Clearance</a></li>
+                        <li><a href="#supply" class="text-sm hover:text-orange-400 transition-colors">Supply Chain</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-6">Contact Us</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-3"><i data-lucide="phone" class="w-4 h-4 text-orange-400"></i><span class="text-sm">+971 4 555 1234</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="mail" class="w-4 h-4 text-orange-400"></i><span class="text-sm">info@meridianlogistics.com</span></div>
+                        <div class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-orange-400"></i><span class="text-sm">Business Bay, Dubai, UAE</span></div>
+                    </div>
+                    <div class="mt-6">
+                        <p class="text-xs text-stone-500 mb-2">Newsletter</p>
+                        <div class="flex gap-2">
+                            <input type="email" placeholder="Your email" class="flex-1 px-4 py-2.5 bg-white/5 border border-white/10 rounded-lg text-sm text-white placeholder-stone-500 focus:outline-none focus:border-orange-700 transition-colors">
+                            <button class="bg-orange-700 text-white px-4 py-2.5 rounded-lg hover:bg-orange-600 transition-colors"><i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-xs text-stone-500">&copy; 2025 Meridian Logistics Ltd. All rights reserved.</p>
+                <div class="flex gap-6">
+                    <a href="#" class="text-xs text-stone-500 hover:text-stone-300 transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-xs text-stone-500 hover:text-stone-300 transition-colors">Terms of Service</a>
+                    <a href="#" class="text-xs text-stone-500 hover:text-stone-300 transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        let mm=false;
+        function toggleMobileMenu(){
+            mm=!mm;
+            document.getElementById('mobile-menu').classList.toggle('open',mm);
+            document.getElementById('menu-icon').setAttribute('data-lucide',mm?'x':'menu');
+            lucide.createIcons();
+        }
+
+        // Active nav highlighting on scroll
+        const sections=document.querySelectorAll('section[id]');
+        const navLinks=document.querySelectorAll('.service-nav-link');
+        window.addEventListener('scroll',()=>{
+            let current='';
+            sections.forEach(s=>{
+                const top=s.offsetTop-150;
+                if(window.scrollY>=top) current=s.getAttribute('id');
+            });
+            navLinks.forEach(l=>{
+                l.classList.remove('active');
+                if(l.getAttribute('href')==='#'+current) l.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
